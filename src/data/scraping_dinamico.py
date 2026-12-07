@@ -1,91 +1,67 @@
-"""
-Script de Web Scraping Dinâmico com Selenium
-Descrição: Automatiza a navegação em páginas dinâmicas para extrair notícias
-e atualiza a base mantida em data/raw/.
-"""
-
 import os
-import time
+import re
 import pandas as pd
 from selenium import webdriver
-from selenium.webdriver.chrome.service import Service
-from selenium.webdriver.common.by import By
 from selenium.webdriver.chrome.options import Options
-from webdriver_manager.chrome import ChromeDriverManager
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
 
-# Configuro caminhos e arquivos de saída
-DIRETORIO_SAIDA = os.path.join("data", "raw")
-os.makedirs(DIRETORIO_SAIDA, exist_ok=True)
+URLS_DINAMICAS = [
+    "https://agenciabrasil.ebc.com.br/tags/mudancas-climaticas",
+    "https://agenciabrasil.ebc.com.br/tags/sustentabilidade"
+]
 
-ARQUIVO_CSV_DINAMICO = os.path.join(DIRETORIO_SAIDA, "noticias_dinamicas.csv")
-ARQUIVO_TXT = os.path.join(DIRETORIO_SAIDA, "corpus_noticias.txt")
 
-# Defino as opções do Chrome para execução em segundo plano (headless)
-opcoes_chrome = Options()
-opcoes_chrome.add_argument("--headless")
-opcoes_chrome.add_argument("--no-sandbox")
-opcoes_chrome.add_argument("--disable-dev-shm-usage")
-opcoes_chrome.add_argument("user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36")
+def coletar_noticias_dinamicas():
+    chrome_options = Options()
+    chrome_options.add_argument("--headless=new")
+    chrome_options.add_argument("--disable-gpu")
+    chrome_options.add_argument("--no-sandbox")
+    chrome_options.add_argument("--window-size=1920,1080")
 
-print("Iniciando o navegador Selenium em modo headless...")
-driver = webdriver.Chrome(
-    service=Service(ChromeDriverManager().install()),
-    options=opcoes_chrome
-)
+    driver = webdriver.Chrome(options=chrome_options)
+    registros = []
+    titulos_vistos = set()
 
-try:
-    # Acesso a página de notícias com carregamento assíncrono
-    URL_ALVO = "https://agenciabrasil.ebc.com.br/geral"
-    driver.get(URL_ALVO)
-    
-    # Aguardo a renderização dinâmica dos elementos no DOM
-    time.sleep(4)
-    
-    # Localizo os títulos e links dinâmicos na árvore HTML
-    elementos_links = driver.find_elements(By.CSS_SELECTOR, "h2 a, h3 a, .view-content a")
-    
-    lista_noticias = []
-    textos_acumulados = []
-    links_processados = set()
-    
-    for el in elementos_links:
-        try:
-            titulo = el.text.strip()
-            link = el.get_attribute("href")
-            
-            if titulo and len(titulo) > 20 and link not in links_processados:
-                links_processados.add(link)
-                
-                # Busco o elemento pai para extrair resumos associados
-                resumo = ""
+    try:
+        wait = WebDriverWait(driver, 15)
+
+        for url in URLS_DINAMICAS:
+            driver.get(url)
+            # Aguarda explicitamente o carregamento dinâmico dos links de notícias no DOM
+            wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, "a[href*='/noticia/']")))
+
+            # Rola a página para acionar carregamento dinâmico (lazy load)
+            driver.execute_script("window.scrollTo(0, document.body.scrollHeight);")
+
+            links_elementos = driver.find_elements(By.CSS_SELECTOR, "a[href*='/noticia/']")
+
+            for el in links_elementos:
                 try:
-                    pai = el.find_element(By.XPATH, "./ancestor::article | ./ancestor::div[contains(@class, 'views-row')]")
-                    paragrafo = pai.find_element(By.TAG_NAME, "p")
-                    resumo = paragrafo.text.strip()
-                except Exception:
-                    resumo = "Resumo indisponível no carregamento dinâmico."
-                
-                lista_noticias.append({
-                    "Titulo": titulo,
-                    "Resumo": resumo,
-                    "Link": link,
-                    "Fonte": "Selenium_Dynamic"
-                })
-                textos_acumulados.append(f"{titulo}. {resumo}")
-        except Exception:
-            continue
-            
-    # Salvo os dados obtidos em arquivo CSV específico para raspagem dinâmica
-    df_dinamico = pd.DataFrame(lista_noticias)
-    df_dinamico.to_csv(ARQUIVO_CSV_DINAMICO, index=False, encoding="utf-8-sig")
-    
-    # Anexo os novos textos ao corpus acumulado
-    if textos_acumulados:
-        with open(ARQUIVO_TXT, "a", encoding="utf-8") as f:
-            f.write("\n" + "\n".join(textos_acumulados))
-            
-    print(f"Sucesso: {len(df_dinamico)} noticias dinâmicas extraídas e salvas em '{ARQUIVO_CSV_DINAMICO}'.")
+                    titulo = re.sub(r"\s+", " ", el.text.strip())
+                    link = el.get_attribute("href") or ""
 
-finally:
-    # Encerro a sessão do Selenium WebDriver
-    driver.quit()
+                    if len(titulo) >= 22 and titulo not in titulos_vistos:
+                        titulos_vistos.add(titulo)
+                        registros.append({
+                            "Titulo": titulo,
+                            "Resumo": "Notícia temática extraída dinamicamente via Selenium (Tags Clima/Sustentabilidade).",
+                            "Link": link,
+                            "Editoria": "Tags Dinâmicas ESG"
+                        })
+                except Exception:
+                    continue
+    finally:
+        driver.quit()
+
+    os.makedirs(os.path.join("data", "raw"), exist_ok=True)
+    caminho_csv = os.path.join("data", "raw", "noticias_dinamicas.csv")
+    df = pd.DataFrame(registros)
+    df.to_csv(caminho_csv, index=False, encoding="utf-8")
+    print(f"Coleta dinâmica (Selenium + WebDriverWait) concluída: {len(df)} registros salvos em {caminho_csv}.")
+    return df
+
+
+if __name__ == "__main__":
+    coletar_noticias_dinamicas()

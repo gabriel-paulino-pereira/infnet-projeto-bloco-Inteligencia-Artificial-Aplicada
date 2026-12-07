@@ -1,61 +1,54 @@
-# Plataforma de Inteligência ESG & ODS 11 — Ciclo Completo de Ciência de Dados e IA
+# Plataforma de Inteligência ESG & ODS 11 e 12 — Ciclo Completo de Ciência de Dados e IA
 
-Aplicação ponta a ponta de Ciência de Dados Aplicada e Engenharia de Inteligência Artificial desenvolvida para monitoramento socioambiental e apoio à tomada de decisão em **Governança Corporativa (ESG)**, alinhada à **Agenda 2030 da ONU** (**ODS 11 — Cidades e Comunidades Sustentáveis** e **ODS 12 — Consumo e Produção Responsáveis**).
+Aplicação ponta a ponta de Ciência de Dados Aplicada e Engenharia de Inteligência Artificial desenvolvida para monitoramento socioambiental e apoio à tomada de decisão em **Governança Corporativa (ESG)**, alinhada aos **ODS 11 (Cidades e Comunidades Sustentáveis)** e **ODS 12 (Consumo e Produção Responsáveis)** da Agenda 2030.
 
 ---
 
-## Arquitetura e Ciclo de Ciência de Dados (TDSP / CRISP-DM)
+## Arquitetura e Ciclo de Ciência de Dados (CRISP-DM / TDSP)
 
 1. **Aquisição de Dados (`src/data/`):**
-   - `scraping_noticias.py`: Coleta automatizada de manchetes e resumos via `Requests` + `BeautifulSoup4`.
-   - `scraping_dinamico.py`: Extração de conteúdos dinâmicos renderizados em JavaScript via `Selenium WebDriver`.
+   - `scraping_noticias.py`: Coleta estática na editoria de Meio Ambiente da Agência Brasil (`Requests` + `BeautifulSoup4`) com filtro semântico ESG e exportação para CSV e `corpus_texto.txt`.
+   - `scraping_dinamico.py`: Coleta dinâmica via `Selenium WebDriver` (Headless) utilizando espera explícita (`WebDriverWait`).
 2. **Preparação e Sanitização (`src/data/preparacao_llm.py`):**
-   - Limpeza de ruídos HTML, normalização textual, deduplicação por título e serialização em `data/processed/dataset_llm_prep.json`.
+   - Limpeza de tags HTML, deduplicação por título e serialização em `data/processed/dataset_llm_prep.json`.
 3. **Backend RESTful & Validação (`src/api/main.py`):**
-   - API construída com `FastAPI` e `Pydantic` (`Response Models` estritos e tratamento de erros HTTP `400`, `404`, `422`, `500`, `503` e `504`).
+   - API em `FastAPI` com `Response Models` (`Pydantic`) e tratamento explícito de exceções HTTP (`400`, `404`, `422`, `500`, `503`, `504`).
 4. **Modelos de IA Locais & Prompt Engineering (`src/ai/agente_esg.py`):**
-   - **Classificação Analítica:** `lxyuan/distilbert-base-multilingual-cased-sentiments-student` para categorização de polaridade ESG (`Positivo`, `Neutro`, `Negativo`).
-   - **Agente Inteligente de Decisão:** `Qwen/Qwen2.5-1.5B-Instruct` operado com *Role Prompting*, *Context Grounding* e *Structured Output* para diagnóstico de riscos e recomendações de governança.
+   - **Classificação Analítica:** `lxyuan/distilbert-base-multilingual-cased-sentiments-student` para polaridade ESG (`Positivo`, `Neutro`, `Negativo`).
+   - **Agente Inteligente de Decisão:** `Qwen/Qwen2.5-1.5B-Instruct` operado com *Role Prompting*, *Context Grounding* e *Structured Output*.
 5. **Dashboard Executivo Interativo (`src/app.py` e `src/pages/`):**
-   - Interface multipáginas em `Streamlit`, culminando em `5_Dashboard_Final_IA.py`, que integra métricas de coleta, gráficos de distribuição de sentimentos, auditoria de prompts e geração de pareceres estratégicos em tempo real.
+   - Interface multipáginas em `Streamlit`, culminando em `5_Dashboard_Final_IA.py` (métricas de coleta, gráficos de sentimento, nuvem de palavras do `corpus_texto.txt`, auditoria de prompt e parecer do agente).
 
 ---
 
-## Estrutura do Projeto
+## Como Executar Localmente (Passo a Passo)
 
-```text
-├── data/
-│   ├── raw/                  # Bases brutas extraídas (CSV estático e dinâmico)
-│   └── processed/            # Corpus sanitizado para LLMs (JSON)
-├── docs/
-│   ├── project_charter.md    # Artefato TDSP: Escopo, problema de negócio e alinhamento IA
-│   ├── data_summary_report.md# Artefato TDSP: Dicionário de dados e integração
-│   └── modelo_llm_justificativa.md # Justificativa técnica da arquitetura LLM local
-├── src/
-│   ├── ai/
-│   │   └── agente_esg.py     # Pipeline híbrido DistilBERT + Qwen2.5 + Prompt Engineering
-│   ├── api/
-│   │   └── main.py           # Servidor FastAPI com Response Models e endpoints de IA
-│   ├── data/                 # Scripts de Web Scraping e preparação textual
-│   ├── pages/                # Páginas do dashboard multipáginas Streamlit
-│   └── app.py                # Ponto de entrada da aplicação Streamlit
-└── requirements.txt          # Dependências do ambiente Python
-```
+1. **Clonar o repositório e acessar a pasta do projeto:**
+   
+   git clone [https://github.com/gabriel-paulino-pereira/infnet-projeto-5bloco-ia-tp4.git](https://github.com/gabriel-paulino-pereira/infnet-projeto-5bloco-ia-tp4.git)
+   cd infnet-projeto-5bloco-ia-tp4
 
----
+2. Criar e ativar o ambiente virtual (venv):
 
-## Como Executar Localmente
-
-1. **Ativar o ambiente virtual e instalar dependências:**
-   ```powershell
+   python -m venv venv
    .\venv\Scripts\Activate.ps1
+
+3. Instalar as dependências (arquivo em UTF-8):
+   
    pip install -r requirements.txt
-   ```
-2. **Iniciar o servidor FastAPI (Terminal 1):**
-   ```powershell
+
+4. Executar os coletores de dados (opcional, uma base já acompanha o repositório):
+
+   python src/data/scraping_noticias.py
+   python src/data/scraping_dinamico.py
+   python src/data/preparacao_llm.py
+
+5. Iniciar o servidor FastAPI (Terminal 1):
+
    uvicorn src.api.main:app --reload
-   ```
-3. **Iniciar o Dashboard Streamlit (Terminal 2):**
-   ```powershell
+
+      Aviso sobre a primeira execução: Na primeira inicialização e primeira chamada ao agente (/agente_decisao), a biblioteca transformers fará o download automático dos pesos dos modelos DistilBERT (~540 MB) e Qwen2.5-1.5B-Instruct (~3,09 GB) para o cache local do HuggingFace. Nas execuções seguintes, o carregamento ocorre diretamente do disco.
+
+6. Iniciar o Dashboard Streamlit (Terminal 2):
+
    streamlit run src/app.py
-   ```

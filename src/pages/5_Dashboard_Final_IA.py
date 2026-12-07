@@ -1,15 +1,20 @@
 """
-Página 5: Dashboard Final Integrado — Ciclo Completo de Ciência de Dados & IA (TP5)
+Página 5: Dashboard Final Integrado — Ciclo Completo de Ciência de Dados & IA (TP5 / AT)
 Descrição: Consolida os dados coletados via web scraping (BeautifulSoup e Selenium),
-exibe gráficos da classificação de sentimento ESG (DistilBERT) e integra o Agente
-Inteligente de Tomada de Decisão (Qwen2.5-1.5B + Prompt Engineering).
+exibe gráficos da classificação de sentimento ESG (DistilBERT), gera nuvem de palavras
+e análise lexical do corpus_texto.txt, e integra o Agente Inteligente de Tomada de
+Decisão (Qwen2.5-1.5B + Prompt Engineering).
 """
 
 import os
+import re
 import sys
 import json
+from collections import Counter
 import requests
 import pandas as pd
+import matplotlib.pyplot as plt
+from wordcloud import WordCloud
 import streamlit as st
 
 RAIZ_PROJETO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -20,8 +25,8 @@ from src.ai.agente_esg import consolidar_e_classificar_dados
 
 st.set_page_config(page_title="Dashboard Final IA - ESG", page_icon="📊", layout="wide")
 
-st.title("📊 Dashboard Executivo ESG & ODS 11 — Ciclo Completo de IA")
-st.caption("Da coleta automatizada (Web Scraping) à tomada de decisão assistida por LLMs locais.")
+st.title("📊 Dashboard Executivo ESG & ODS 11 e 12 — Ciclo Completo de IA")
+st.caption("Da coleta temática (Meio Ambiente & Clima) à tomada de decisão assistida por LLMs locais.")
 
 URL_API = "http://127.0.0.1:8000"
 
@@ -34,16 +39,16 @@ caminho_estatico = os.path.join("data", "raw", "noticias_sustentabilidade.csv")
 caminho_dinamico = os.path.join("data", "raw", "noticias_dinamicas.csv")
 caminho_json = os.path.join("data", "processed", "dataset_llm_prep.json")
 
-qtd_estatico = len(pd.read_csv(caminho_estatico)) if os.path.exists(caminho_estatico) else 0
-qtd_dinamico = len(pd.read_csv(caminho_dinamico)) if os.path.exists(caminho_dinamico) else 0
+qtd_estatico = len(pd.read_csv(caminho_estatico)) if os.path.exists(caminho_estatico) and os.path.getsize(caminho_estatico) > 0 else 0
+qtd_dinamico = len(pd.read_csv(caminho_dinamico)) if os.path.exists(caminho_dinamico) and os.path.getsize(caminho_dinamico) > 0 else 0
 qtd_sanitizado = 0
 if os.path.exists(caminho_json):
     with open(caminho_json, "r", encoding="utf-8") as f:
         qtd_sanitizado = len(json.load(f))
 
 m1, m2, m3, m4 = st.columns(4)
-m1.metric("Coleta Estática (BeautifulSoup)", f"{qtd_estatico} registros")
-m2.metric("Coleta Dinâmica (Selenium)", f"{qtd_dinamico} registros")
+m1.metric("Coleta Estática (Meio Ambiente)", f"{qtd_estatico} registros")
+m2.metric("Coleta Dinâmica (Selenium Tags)", f"{qtd_dinamico} registros")
 m3.metric("Corpus Sanitizado (JSON)", f"{qtd_sanitizado} docs")
 m4.metric("Modelos Locais Ativos", "DistilBERT + Qwen 2.5")
 
@@ -55,10 +60,10 @@ st.divider()
 st.subheader("2. Monitoramento de Polaridade ESG nas Notícias Coletadas")
 
 @st.cache_data(show_spinner="Classificando base consolidada com DistilBERT local...")
-def obter_base_analisada(limite: int = 25):
+def obter_base_analisada(limite: int = 30):
     return consolidar_e_classificar_dados(limite_noticias=limite)
 
-df_esg = obter_base_analisada(limite=25)
+df_esg = obter_base_analisada(limite=30)
 
 if not df_esg.empty:
     col_graf1, col_graf2 = st.columns(2)
@@ -93,12 +98,71 @@ else:
 st.divider()
 
 # ==========================================================
+# 2.1. ANÁLISE LEXICAL E NUVEM DE PALAVRAS (CORPUS TXT / ESG)
+# ==========================================================
+st.subheader("2.1. Análise Lexical e Nuvem de Palavras do Corpus Coletado")
+
+caminho_corpus_txt = os.path.join("data", "raw", "corpus_texto.txt")
+texto_corpus = ""
+
+if os.path.exists(caminho_corpus_txt):
+    with open(caminho_corpus_txt, "r", encoding="utf-8") as f:
+        texto_corpus = f.read().strip()
+
+if not texto_corpus and not df_esg.empty:
+    texto_corpus = " ".join((df_esg["Titulo"] + " " + df_esg["Resumo"]).tolist())
+
+if texto_corpus:
+    stopwords_pt = {
+        "de", "da", "do", "das", "dos", "a", "o", "as", "os", "e", "em", "no", "na",
+        "nos", "nas", "para", "por", "com", "sem", "sob", "sobre", "entre", "que", "se",
+        "um", "uma", "uns", "umas", "ao", "aos", "à", "às", "pelo", "pela", "pelos", "pelas",
+        "como", "mais", "menos", "muito", "ser", "ter", "foi", "são", "está", "estão",
+        "agência", "brasil", "matéria", "editoria", "sobre", "após", "durante", "contra",
+        "coletada", "notícia", "temática", "extraída", "dinamicamente"
+    }
+
+    palavras_limpas = [
+        p for p in re.findall(r"\b[a-záéíóúâêôãõç]{4,}\b", texto_corpus.lower())
+        if p not in stopwords_pt
+    ]
+
+    if palavras_limpas:
+        col_wc1, col_wc2 = st.columns([3, 2])
+
+        with col_wc1:
+            st.markdown("**Nuvem de Palavras (Termos Predominantes ESG/ODS)**")
+            wc = WordCloud(
+                width=800,
+                height=400,
+                background_color="#0E1117",
+                colormap="viridis",
+                max_words=60
+            ).generate(" ".join(palavras_limpas))
+
+            fig, ax = plt.subplots(figsize=(8, 4))
+            ax.imshow(wc, interpolation="bilinear")
+            ax.axis("off")
+            fig.patch.set_facecolor("#0E1117")
+            st.pyplot(fig)
+
+        with col_wc2:
+            st.markdown("**Top 10 Termos Mais Frequentes no Corpus**")
+            contagem_termos = Counter(palavras_limpas).most_common(10)
+            df_termos = pd.DataFrame(contagem_termos, columns=["Termo", "Frequência"])
+            st.bar_chart(df_termos.set_index("Termo"), width="stretch")
+else:
+    st.info("Arquivo `data/raw/corpus_texto.txt` vazio ou ausente. Execute `python src/data/scraping_noticias.py`.")
+
+st.divider()
+
+# ==========================================================
 # 3. AGENTE INTELIGENTE DE TOMADA DE DECISÃO (PROMPT ENGINEERING)
 # ==========================================================
 st.subheader("3. Agente Inteligente para Tomada de Decisão (ODS 11 e ODS 12)")
 st.write(
-    "O agente cruza os indicadores quantitativos acima com as manchetes críticas para gerar "
-    "diagnóstico de riscos e recomendações práticas de governança."
+    "O agente cruza os indicadores quantitativos acima com as manchetes críticas de Meio Ambiente e Clima "
+    "para gerar diagnóstico de riscos e recomendações práticas de governança."
 )
 
 col_cfg1, col_cfg2 = st.columns([3, 1])
@@ -113,7 +177,7 @@ with col_cfg2:
     qtd_analise = st.slider("Amostra de notícias:", min_value=5, max_value=25, value=15, step=5)
 
 if st.button("Gerar Diagnóstico e Recomendações do Agente ESG", type="primary"):
-    with st.spinner("Agente analisando indicadores e gerando parecer via Qwen2.5-1.5B local (aguarde ~30-60s na CPU)..."):
+    with st.spinner("Agente analisando indicadores e gerando parecer via Qwen2.5-1.5B local..."):
         try:
             resposta = requests.post(
                 f"{URL_API}/agente_decisao",
@@ -127,19 +191,16 @@ if st.button("Gerar Diagnóstico e Recomendações do Agente ESG", type="primary
             if resposta.status_code == 200:
                 dados_agente = resposta.json()
                 st.session_state["ultimo_parecer_agente"] = dados_agente
-                st.success(f"Parecer estratégico gerado com sucesso a partir de {dados_agente['total_noticias_analisadas']} notícias!")
+                st.success(f"Parecer estratégico gerado com sucesso a partir de {dados_agente['total_noticias_analisadas']} notícias ESG!")
             else:
                 erro_api = resposta.json().get("detail", resposta.text)
                 st.error(f"Erro HTTP {resposta.status_code}: {erro_api}")
 
         except requests.exceptions.ConnectionError:
             st.error("Servidor FastAPI offline. Inicie com `uvicorn src.api.main:app --reload` na porta 8000.")
-        except requests.exceptions.Timeout:
-            st.error("Tempo limite excedido na geração local.")
         except Exception as e:
             st.error(f"Erro inesperado: {e}")
 
-# Exibe o resultado persistido na sessão para permitir download e inspeção sem reprocessar
 if "ultimo_parecer_agente" in st.session_state:
     res = st.session_state["ultimo_parecer_agente"]
 

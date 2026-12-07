@@ -1,292 +1,442 @@
 [
-    {
-        "id": 1,
-        "texto": "Quatro pessoas estão desaparecidas no RS após temporalSegundo a Defesa Civil, 64 municípios do estado enfrentaram problemas, sendo que 49 deles sofreram principalmente com os ventos..",
-        "tamanho_caracteres": 183,
-        "tarefas_recomendadas": [
-            "Sumarização",
-            "Classificação de Sentimento",
-            "Q&A"
-        ]
-    },
-    {
-        "id": 2,
-        "texto": "Exército brasileiro promove exercício de defesa cibernética.",
-        "tamanho_caracteres": 60,
-        "tarefas_recomendadas": [
-            "Sumarização",
-            "Classificação de Sentimento",
-            "Q&A"
-        ]
-    },
-    {
-        "id": 3,
-        "texto": "Mega-Sena acumula e pagará R$ 32 milhões na terça; confira dezenas.",
-        "tamanho_caracteres": 67,
-        "tarefas_recomendadas": [
-            "Sumarização",
-            "Classificação de Sentimento",
-            "Q&A"
-        ]
-    },
-    {
-        "id": 4,
-        "texto": "Cinco pessoas morrem em acidente com ônibus no interior de SP.",
-        "tamanho_caracteres": 62,
-        "tarefas_recomendadas": [
-            "Sumarização",
-            "Classificação de Sentimento",
-            "Q&A"
-        ]
-    },
-    {
-        "id": 5,
-        "texto": "Mega-Sena sorteia prêmio de R$ 28 milhões neste domingo.",
-        "tamanho_caracteres": 56,
-        "tarefas_recomendadas": [
-            "Sumarização",
-            "Classificação de Sentimento",
-            "Q&A"
-        ]
-    },
-    {
-        "id": 6,
-        "texto": "Aposentado ou pensionista que votar não precisará fazer Prova de Vida.",
-        "tamanho_caracteres": 70,
-        "tarefas_recomendadas": [
-            "Sumarização",
-            "Classificação de Sentimento",
-            "Q&A"
-        ]
-    },
-    {
-        "id": 7,
-        "texto": "Após semana em greve, empregados dos Correios têm dissídio na segunda.",
-        "tamanho_caracteres": 70,
-        "tarefas_recomendadas": [
-            "Sumarização",
-            "Classificação de Sentimento",
-            "Q&A"
-        ]
-    },
-    {
-        "id": 8,
-        "texto": "RJ vai criar 5 mil vagas no sistema penitenciário em três anos.",
-        "tamanho_caracteres": 63,
-        "tarefas_recomendadas": [
-            "Sumarização",
-            "Classificação de Sentimento",
-            "Q&A"
-        ]
-    },
-    {
-        "id": 9,
-        "texto": "Bolão de Presidente Venceslau (SP) leva R$ 101 milhões na Mega-Sena.",
-        "tamanho_caracteres": 68,
-        "tarefas_recomendadas": [
-            "Sumarização",
-            "Classificação de Sentimento",
-            "Q&A"
-        ]
-    },
-    {
-        "id": 10,
-        "texto": "CNH vencida entre junho e setembro tem validade extra até dezembro.",
-        "tamanho_caracteres": 67,
-        "tarefas_recomendadas": [
-            "Sumarização",
-            "Classificação de Sentimento",
-            "Q&A"
-        ]
-    },
-    {
-        "id": 11,
-        "texto": "PF faz ação para combater entrada clandestina de eletrônicos no Brasil.",
-        "tamanho_caracteres": 71,
-        "tarefas_recomendadas": [
-            "Sumarização",
-            "Classificação de Sentimento",
-            "Q&A"
-        ]
-    },
-    {
-        "id": 12,
-        "texto": "Operação combate infiltração do PCC no transporte público em São Paulo.",
-        "tamanho_caracteres": 71,
-        "tarefas_recomendadas": [
-            "Sumarização",
-            "Classificação de Sentimento",
-            "Q&A"
-        ]
-    },
-    {
-        "id": 13,
-        "texto": "Inmet prevê final de semana de chuvas nas regiões Sul e Sudeste.",
-        "tamanho_caracteres": 64,
-        "tarefas_recomendadas": [
-            "Sumarização",
-            "Classificação de Sentimento",
-            "Q&A"
-        ]
-    },
-    {
-        "id": 14,
-        "texto": "Mega-Sena sorteia prêmio acumulado de R$ 102 milhões nesta quinta.",
-        "tamanho_caracteres": 66,
-        "tarefas_recomendadas": [
-            "Sumarização",
-            "Classificação de Sentimento",
-            "Q&A"
-        ]
-    },
-    {
-        "id": 15,
-        "texto": "Justiça bloqueia bens de empresa por queda de helicóptero, no Rio",
-        "tamanho_caracteres": 65,
-        "tarefas_recomendadas": [
-            "Sumarização",
-            "Classificação de Sentimento",
-            "Q&A"
-        ]
-    },
-    {
-        "id": 16,
-        "texto": "Acidente na Floresta da Tijuca matou três turistas colombianas, que eram avó, mãe e filha, além do piloto..",
-        "tamanho_caracteres": 107,
-        "tarefas_recomendadas": [
-            "Sumarização",
-            "Classificação de Sentimento",
-            "Q&A"
-        ]
-    },
-    {
-        "id": 17,
-        "texto": "Motoristas de ônibus fazem paralisação na zona sul de São Paulo.",
-        "tamanho_caracteres": 64,
-        "tarefas_recomendadas": [
-            "Sumarização",
-            "Classificação de Sentimento",
-            "Q&A"
-        ]
-    },
-    {
-        "id": 18,
-        "texto": "Deputado estadual Marcelo Aguiar é detido após disparo em bar.",
-        "tamanho_caracteres": 62,
-        "tarefas_recomendadas": [
-            "Sumarização",
-            "Classificação de Sentimento",
-            "Q&A"
-        ]
-    },
-    {
-        "id": 19,
-        "texto": "Mega-Sena acumula; prêmio pode chegar a R$ 185 milhões na terça-feira.",
-        "tamanho_caracteres": 70,
-        "tarefas_recomendadas": [
-            "Sumarização",
-            "Classificação de Sentimento",
-            "Q&A"
-        ]
-    },
-    {
-        "id": 20,
-        "texto": "Mega-Sena sorteia prêmio acumulado em R$ 170 milhões neste domingo.",
-        "tamanho_caracteres": 67,
-        "tarefas_recomendadas": [
-            "Sumarização",
-            "Classificação de Sentimento",
-            "Q&A"
-        ]
-    },
-    {
-        "id": 21,
-        "texto": "Professora aposentada da UFRJ é baleada em assalto na zona sul do Rio.",
-        "tamanho_caracteres": 70,
-        "tarefas_recomendadas": [
-            "Sumarização",
-            "Classificação de Sentimento",
-            "Q&A"
-        ]
-    },
-    {
-        "id": 22,
-        "texto": "Três suspeitos são mortos pela polícia militar em assalto a casa em SP.",
-        "tamanho_caracteres": 71,
-        "tarefas_recomendadas": [
-            "Sumarização",
-            "Classificação de Sentimento",
-            "Q&A"
-        ]
-    },
-    {
-        "id": 23,
-        "texto": "São Paulo terá mais chuvas fortes no fim da tarde desta quinta (15).",
-        "tamanho_caracteres": 68,
-        "tarefas_recomendadas": [
-            "Sumarização",
-            "Classificação de Sentimento",
-            "Q&A"
-        ]
-    },
-    {
-        "id": 24,
-        "texto": "Polícia Federal e MPSP fazem operação contra tráfico de drogas.",
-        "tamanho_caracteres": 63,
-        "tarefas_recomendadas": [
-            "Sumarização",
-            "Classificação de Sentimento",
-            "Q&A"
-        ]
-    },
-    {
-        "id": 25,
-        "texto": "PF faz nova ação contra suspeitos de lavagem de dinheiro em postos.",
-        "tamanho_caracteres": 67,
-        "tarefas_recomendadas": [
-            "Sumarização",
-            "Classificação de Sentimento",
-            "Q&A"
-        ]
-    },
-    {
-        "id": 26,
-        "texto": "Mega-Sena acumula para R$ 170 milhões; confira os números sorteados.",
-        "tamanho_caracteres": 68,
-        "tarefas_recomendadas": [
-            "Sumarização",
-            "Classificação de Sentimento",
-            "Q&A"
-        ]
-    },
-    {
-        "id": 27,
-        "texto": "Parte do teto de túnel da Câmara desabou nesta quarta-feira.",
-        "tamanho_caracteres": 60,
-        "tarefas_recomendadas": [
-            "Sumarização",
-            "Classificação de Sentimento",
-            "Q&A"
-        ]
-    },
-    {
-        "id": 28,
-        "texto": "CCJ do Senado conclui votação da PEC da Segurança Pública.",
-        "tamanho_caracteres": 58,
-        "tarefas_recomendadas": [
-            "Sumarização",
-            "Classificação de Sentimento",
-            "Q&A"
-        ]
-    },
-    {
-        "id": 29,
-        "texto": "Mega-Sena sorteia hoje prêmio acumulado de R$ 150 milhões.",
-        "tamanho_caracteres": 58,
-        "tarefas_recomendadas": [
-            "Sumarização",
-            "Classificação de Sentimento",
-            "Q&A"
-        ]
-    }
+  {
+    "id": 1,
+    "texto": "Governo discute neste domingo ações contra queimadasÁrea do Polo Tapajós terá prioridade, de acordo com definição de encontro que ocorreu em Santarém.. Área do Polo Tapajós terá prioridade, de acordo com definição de encontro que ocorreu em Santarém.",
+    "tamanho_caracteres": 250,
+    "tarefas_recomendadas": [
+      "Sumarização",
+      "Classificação de Sentimento",
+      "Q&A"
+    ]
+  },
+  {
+    "id": 2,
+    "texto": "BB alcança resultado histórico em avaliação socioambiental. Matéria sobre Meio Ambiente coletada na Agência Brasil.",
+    "tamanho_caracteres": 115,
+    "tarefas_recomendadas": [
+      "Sumarização",
+      "Classificação de Sentimento",
+      "Q&A"
+    ]
+  },
+  {
+    "id": 3,
+    "texto": "Conheça os caminhos para a política climática, depois da COP31. Matéria sobre Meio Ambiente coletada na Agência Brasil.",
+    "tamanho_caracteres": 119,
+    "tarefas_recomendadas": [
+      "Sumarização",
+      "Classificação de Sentimento",
+      "Q&A"
+    ]
+  },
+  {
+    "id": 4,
+    "texto": "STF: governo do Amazonas contesta responsabilidade por crise de fumaça. Matéria sobre Meio Ambiente coletada na Agência Brasil.",
+    "tamanho_caracteres": 127,
+    "tarefas_recomendadas": [
+      "Sumarização",
+      "Classificação de Sentimento",
+      "Q&A"
+    ]
+  },
+  {
+    "id": 5,
+    "texto": "Santarém registra 434 casos de intoxicação por fumaça em 2026. Matéria sobre Meio Ambiente coletada na Agência Brasil.",
+    "tamanho_caracteres": 118,
+    "tarefas_recomendadas": [
+      "Sumarização",
+      "Classificação de Sentimento",
+      "Q&A"
+    ]
+  },
+  {
+    "id": 6,
+    "texto": "Tempestades atingem Sudeste, Centro-Oeste e Sul neste fim de semana. Matéria sobre Meio Ambiente coletada na Agência Brasil.",
+    "tamanho_caracteres": 124,
+    "tarefas_recomendadas": [
+      "Sumarização",
+      "Classificação de Sentimento",
+      "Q&A"
+    ]
+  },
+  {
+    "id": 7,
+    "texto": "Atlas mapeia manguezais do Pará e orienta preservação ambiental. Matéria sobre Meio Ambiente coletada na Agência Brasil.",
+    "tamanho_caracteres": 120,
+    "tarefas_recomendadas": [
+      "Sumarização",
+      "Classificação de Sentimento",
+      "Q&A"
+    ]
+  },
+  {
+    "id": 8,
+    "texto": "Edital oferece bolsas de até R$ 14 mil para pesquisadores da Caatinga. Matéria sobre Meio Ambiente coletada na Agência Brasil.",
+    "tamanho_caracteres": 126,
+    "tarefas_recomendadas": [
+      "Sumarização",
+      "Classificação de Sentimento",
+      "Q&A"
+    ]
+  },
+  {
+    "id": 9,
+    "texto": "MPSP estabelece recomendações ambientais para data centers até janeiro. Matéria sobre Meio Ambiente coletada na Agência Brasil.",
+    "tamanho_caracteres": 127,
+    "tarefas_recomendadas": [
+      "Sumarização",
+      "Classificação de Sentimento",
+      "Q&A"
+    ]
+  },
+  {
+    "id": 10,
+    "texto": "Parque Nacional da Tijuca planta espécies nativas no Dia do Voluntário. Matéria sobre Meio Ambiente coletada na Agência Brasil.",
+    "tamanho_caracteres": 127,
+    "tarefas_recomendadas": [
+      "Sumarização",
+      "Classificação de Sentimento",
+      "Q&A"
+    ]
+  },
+  {
+    "id": 11,
+    "texto": "Governo amplia ações contra queimadas na Região Norte. Matéria sobre Meio Ambiente coletada na Agência Brasil.",
+    "tamanho_caracteres": 110,
+    "tarefas_recomendadas": [
+      "Sumarização",
+      "Classificação de Sentimento",
+      "Q&A"
+    ]
+  },
+  {
+    "id": 12,
+    "texto": "Justiça determina que PF investigue incêndios criminosos no Pará. Matéria sobre Meio Ambiente coletada na Agência Brasil.",
+    "tamanho_caracteres": 121,
+    "tarefas_recomendadas": [
+      "Sumarização",
+      "Classificação de Sentimento",
+      "Q&A"
+    ]
+  },
+  {
+    "id": 13,
+    "texto": "Frente fria favorece chuvas intensas no Centro-Oeste e Sudeste do país. Matéria sobre Meio Ambiente coletada na Agência Brasil.",
+    "tamanho_caracteres": 127,
+    "tarefas_recomendadas": [
+      "Sumarização",
+      "Classificação de Sentimento",
+      "Q&A"
+    ]
+  },
+  {
+    "id": 14,
+    "texto": "Inmet emite alerta para tempestade do Rio com ventos de até 100km/h. Matéria sobre Meio Ambiente coletada na Agência Brasil.",
+    "tamanho_caracteres": 124,
+    "tarefas_recomendadas": [
+      "Sumarização",
+      "Classificação de Sentimento",
+      "Q&A"
+    ]
+  },
+  {
+    "id": 15,
+    "texto": "Em dez anos, população do país se tornou mais feminina, urbana e idosa. Matéria sobre Clima & Cidades coletada na Agência Brasil.",
+    "tamanho_caracteres": 129,
+    "tarefas_recomendadas": [
+      "Sumarização",
+      "Classificação de Sentimento",
+      "Q&A"
+    ]
+  },
+  {
+    "id": 16,
+    "texto": "Incêndio de grandes proporções destrói supermercado em Belo Horizonte. Matéria sobre Clima & Cidades coletada na Agência Brasil.",
+    "tamanho_caracteres": 128,
+    "tarefas_recomendadas": [
+      "Sumarização",
+      "Classificação de Sentimento",
+      "Q&A"
+    ]
+  },
+  {
+    "id": 17,
+    "texto": "Mapas do caminho ainda podem voltar à decisão final da COP31. Notícia temática extraída dinamicamente via Selenium (Tags Clima/Sustentabilidade).",
+    "tamanho_caracteres": 145,
+    "tarefas_recomendadas": [
+      "Sumarização",
+      "Classificação de Sentimento",
+      "Q&A"
+    ]
+  },
+  {
+    "id": 18,
+    "texto": "COP31: negociações avançam, mas financiamento é desafio para 2ª semana. Notícia temática extraída dinamicamente via Selenium (Tags Clima/Sustentabilidade).",
+    "tamanho_caracteres": 155,
+    "tarefas_recomendadas": [
+      "Sumarização",
+      "Classificação de Sentimento",
+      "Q&A"
+    ]
+  },
+  {
+    "id": 19,
+    "texto": "Três em cada quatro municípios sofreram impacto ambiental em dois anos. Notícia temática extraída dinamicamente via Selenium (Tags Clima/Sustentabilidade).",
+    "tamanho_caracteres": 155,
+    "tarefas_recomendadas": [
+      "Sumarização",
+      "Classificação de Sentimento",
+      "Q&A"
+    ]
+  },
+  {
+    "id": 20,
+    "texto": "COP31 pode consolidar legado brasileiro na agenda climática. Notícia temática extraída dinamicamente via Selenium (Tags Clima/Sustentabilidade).",
+    "tamanho_caracteres": 144,
+    "tarefas_recomendadas": [
+      "Sumarização",
+      "Classificação de Sentimento",
+      "Q&A"
+    ]
+  },
+  {
+    "id": 21,
+    "texto": "Na COP31, OMS defende sistemas de saúde resilientes ao clima. Notícia temática extraída dinamicamente via Selenium (Tags Clima/Sustentabilidade).",
+    "tamanho_caracteres": 145,
+    "tarefas_recomendadas": [
+      "Sumarização",
+      "Classificação de Sentimento",
+      "Q&A"
+    ]
+  },
+  {
+    "id": 22,
+    "texto": "Renováveis ganham espaço, mas fósseis concentram 70% dos subsídios. Notícia temática extraída dinamicamente via Selenium (Tags Clima/Sustentabilidade).",
+    "tamanho_caracteres": 151,
+    "tarefas_recomendadas": [
+      "Sumarização",
+      "Classificação de Sentimento",
+      "Q&A"
+    ]
+  },
+  {
+    "id": 23,
+    "texto": "Painel permite analisar mudanças climáticas no Brasil e América Latina. Notícia temática extraída dinamicamente via Selenium (Tags Clima/Sustentabilidade).",
+    "tamanho_caracteres": 155,
+    "tarefas_recomendadas": [
+      "Sumarização",
+      "Classificação de Sentimento",
+      "Q&A"
+    ]
+  },
+  {
+    "id": 24,
+    "texto": "El Niño 2026 registra mais um marco histórico de aquecimento. Notícia temática extraída dinamicamente via Selenium (Tags Clima/Sustentabilidade).",
+    "tamanho_caracteres": 145,
+    "tarefas_recomendadas": [
+      "Sumarização",
+      "Classificação de Sentimento",
+      "Q&A"
+    ]
+  },
+  {
+    "id": 25,
+    "texto": "Mudanças climáticas já causam aumento de doenças infecciosas no país. Notícia temática extraída dinamicamente via Selenium (Tags Clima/Sustentabilidade).",
+    "tamanho_caracteres": 153,
+    "tarefas_recomendadas": [
+      "Sumarização",
+      "Classificação de Sentimento",
+      "Q&A"
+    ]
+  },
+  {
+    "id": 26,
+    "texto": "Mudanças climáticas preocupam mais que perda de emprego, diz estudo. Notícia temática extraída dinamicamente via Selenium (Tags Clima/Sustentabilidade).",
+    "tamanho_caracteres": 152,
+    "tarefas_recomendadas": [
+      "Sumarização",
+      "Classificação de Sentimento",
+      "Q&A"
+    ]
+  },
+  {
+    "id": 27,
+    "texto": "Falta de dados limita monitoramento de tsunamis meteorológicos. Notícia temática extraída dinamicamente via Selenium (Tags Clima/Sustentabilidade).",
+    "tamanho_caracteres": 147,
+    "tarefas_recomendadas": [
+      "Sumarização",
+      "Classificação de Sentimento",
+      "Q&A"
+    ]
+  },
+  {
+    "id": 28,
+    "texto": "Proteção da biodiversidade mundial demanda mais US$1,3 trilhão por ano. Notícia temática extraída dinamicamente via Selenium (Tags Clima/Sustentabilidade).",
+    "tamanho_caracteres": 155,
+    "tarefas_recomendadas": [
+      "Sumarização",
+      "Classificação de Sentimento",
+      "Q&A"
+    ]
+  },
+  {
+    "id": 29,
+    "texto": "Afetada por disputas geopolíticas, COP17 termina com poucos avanços. Notícia temática extraída dinamicamente via Selenium (Tags Clima/Sustentabilidade).",
+    "tamanho_caracteres": 152,
+    "tarefas_recomendadas": [
+      "Sumarização",
+      "Classificação de Sentimento",
+      "Q&A"
+    ]
+  },
+  {
+    "id": 30,
+    "texto": "Degradação da terra e clima extremo ameaçam nômades na Mongólia. Notícia temática extraída dinamicamente via Selenium (Tags Clima/Sustentabilidade).",
+    "tamanho_caracteres": 148,
+    "tarefas_recomendadas": [
+      "Sumarização",
+      "Classificação de Sentimento",
+      "Q&A"
+    ]
+  },
+  {
+    "id": 31,
+    "texto": "Entenda novo programa de incentivo à indústria química sustentável. Notícia temática extraída dinamicamente via Selenium (Tags Clima/Sustentabilidade).",
+    "tamanho_caracteres": 151,
+    "tarefas_recomendadas": [
+      "Sumarização",
+      "Classificação de Sentimento",
+      "Q&A"
+    ]
+  },
+  {
+    "id": 32,
+    "texto": "Entenda como funciona o Move Aplicativos para motoristas e taxistas. Notícia temática extraída dinamicamente via Selenium (Tags Clima/Sustentabilidade).",
+    "tamanho_caracteres": 152,
+    "tarefas_recomendadas": [
+      "Sumarização",
+      "Classificação de Sentimento",
+      "Q&A"
+    ]
+  },
+  {
+    "id": 33,
+    "texto": "Roceira, com orgulho, diz baiana em encontro sobre sustentabilidade. Notícia temática extraída dinamicamente via Selenium (Tags Clima/Sustentabilidade).",
+    "tamanho_caracteres": 152,
+    "tarefas_recomendadas": [
+      "Sumarização",
+      "Classificação de Sentimento",
+      "Q&A"
+    ]
+  },
+  {
+    "id": 34,
+    "texto": "Indústria cria plataforma para divulgar práticas sustentáveis na COP30. Notícia temática extraída dinamicamente via Selenium (Tags Clima/Sustentabilidade).",
+    "tamanho_caracteres": 155,
+    "tarefas_recomendadas": [
+      "Sumarização",
+      "Classificação de Sentimento",
+      "Q&A"
+    ]
+  },
+  {
+    "id": 35,
+    "texto": "Inscrições para Olimpíada de Eficiência Energética começam em agosto. Notícia temática extraída dinamicamente via Selenium (Tags Clima/Sustentabilidade).",
+    "tamanho_caracteres": 153,
+    "tarefas_recomendadas": [
+      "Sumarização",
+      "Classificação de Sentimento",
+      "Q&A"
+    ]
+  },
+  {
+    "id": 36,
+    "texto": "Edital vai destinar R$ 1 milhão a projetos sustentáveis no Nordeste. Notícia temática extraída dinamicamente via Selenium (Tags Clima/Sustentabilidade).",
+    "tamanho_caracteres": 152,
+    "tarefas_recomendadas": [
+      "Sumarização",
+      "Classificação de Sentimento",
+      "Q&A"
+    ]
+  },
+  {
+    "id": 37,
+    "texto": "BNDES pretende lançar “Blue Bonds” para preservação dos oceanos. Notícia temática extraída dinamicamente via Selenium (Tags Clima/Sustentabilidade).",
+    "tamanho_caracteres": 148,
+    "tarefas_recomendadas": [
+      "Sumarização",
+      "Classificação de Sentimento",
+      "Q&A"
+    ]
+  },
+  {
+    "id": 38,
+    "texto": "Parcerias com China beneficiarão infraestrutura e saúde, diz Lula. Notícia temática extraída dinamicamente via Selenium (Tags Clima/Sustentabilidade).",
+    "tamanho_caracteres": 150,
+    "tarefas_recomendadas": [
+      "Sumarização",
+      "Classificação de Sentimento",
+      "Q&A"
+    ]
+  },
+  {
+    "id": 39,
+    "texto": "Dois terços dos brasileiros moram em ruas arborizadas. Notícia temática extraída dinamicamente via Selenium (Tags Clima/Sustentabilidade).",
+    "tamanho_caracteres": 138,
+    "tarefas_recomendadas": [
+      "Sumarização",
+      "Classificação de Sentimento",
+      "Q&A"
+    ]
+  },
+  {
+    "id": 40,
+    "texto": "Começa nesta quinta-feira, em São Paulo, a Virada Sustentável. Notícia temática extraída dinamicamente via Selenium (Tags Clima/Sustentabilidade).",
+    "tamanho_caracteres": 146,
+    "tarefas_recomendadas": [
+      "Sumarização",
+      "Classificação de Sentimento",
+      "Q&A"
+    ]
+  },
+  {
+    "id": 41,
+    "texto": "Brasil e Dinamarca buscam intensificar parcerias em sustentabilidade. Notícia temática extraída dinamicamente via Selenium (Tags Clima/Sustentabilidade).",
+    "tamanho_caracteres": 153,
+    "tarefas_recomendadas": [
+      "Sumarização",
+      "Classificação de Sentimento",
+      "Q&A"
+    ]
+  },
+  {
+    "id": 42,
+    "texto": "Ceará: universidade desenvolve tecnologia para captar hidrogênio verde. Notícia temática extraída dinamicamente via Selenium (Tags Clima/Sustentabilidade).",
+    "tamanho_caracteres": 155,
+    "tarefas_recomendadas": [
+      "Sumarização",
+      "Classificação de Sentimento",
+      "Q&A"
+    ]
+  },
+  {
+    "id": 43,
+    "texto": "Brasil apresenta prioridades do GT sobre Sustentabilidade Ambiental. Notícia temática extraída dinamicamente via Selenium (Tags Clima/Sustentabilidade).",
+    "tamanho_caracteres": 152,
+    "tarefas_recomendadas": [
+      "Sumarização",
+      "Classificação de Sentimento",
+      "Q&A"
+    ]
+  },
+  {
+    "id": 44,
+    "texto": "CVM cria balanço de sustentabilidade para empresas de capital aberto. Notícia temática extraída dinamicamente via Selenium (Tags Clima/Sustentabilidade).",
+    "tamanho_caracteres": 153,
+    "tarefas_recomendadas": [
+      "Sumarização",
+      "Classificação de Sentimento",
+      "Q&A"
+    ]
+  }
 ]

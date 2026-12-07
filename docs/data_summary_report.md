@@ -1,51 +1,37 @@
-# Data Summary Report — Plataforma de Inteligência ESG & ODS 11
+# Data Summary Report — Plataforma de Inteligência ESG & ODS 11 e 12
 
-## 1. Visão Geral do Ciclo de Dados
-Este documento consolida a arquitetura de dados do projeto sob as metodologias **TDSP** e **CRISP-DM**, descrevendo como os dados não estruturados extraídos da web foram tratados, enriquecidos por modelos de linguagem natural (LLMs) e disponibilizados para consumo analítico.
+## 1. Fontes Reais de Dados e Coleta
+O projeto utiliza exclusivamente dados públicos extraídos da **Agência Brasil (EBC)**, sem uso de portais externos não rastreados ou bases sintéticas:
 
-| Etapa do Ciclo | Módulo / Arquivo | Tecnologia | Artefato Gerado |
-| :--- | :--- | :--- | :--- |
-| **1. Coleta Estática** | `src/data/scraping_noticias.py` | `Requests` + `BeautifulSoup4` | `data/raw/noticias_sustentabilidade.csv` |
-| **2. Coleta Dinâmica** | `src/data/scraping_dinamico.py` | `Selenium WebDriver` (Headless) | `data/raw/noticias_dinamicas.csv` |
-| **3. Sanitização & NLP** | `src/data/preparacao_llm.py` | `Python` / `Regex` / `JSON` | `data/processed/dataset_llm_prep.json` |
-| **4. Disponibilização REST** | `src/api/main.py` | `FastAPI` + `Pydantic` | Endpoints `/noticias` e `/processar_texto` |
-| **5. Enriquecimento & IA** | `src/api/main.py` + `src/pages/` | `DistilBERT` + `Prompt Engineering` | Classificação ESG, Resumos e Recomendações |
-
----
-
-## 2. Fontes e Integração dos Dados Coletados
-A base de conhecimento é alimentada por fontes jornalísticas públicas (com foco na Agência Brasil e portais de notícias socioambientais) alinhadas aos **Objetivos de Desenvolvimento Sustentável (ODS 11 — Cidades e Comunidades Sustentáveis e ODS 12 — Consumo e Produção Responsáveis)**:
-
-1. **Extração Estática (`noticias_sustentabilidade.csv`):** Captura manchetes, resumos/lides e links de páginas HTML estáticas, estruturando os registros iniciais com rastreabilidade de origem (`Fonte = BeautifulSoup_Static`).
-2. **Extração Dinâmica (`noticias_dinamicas.csv`):** Contorna carregamentos assíncronos em JavaScript utilizando navegador automatizado (`Selenium`), ampliando a cobertura temática para ocorrências climáticas, mobilidade urbana e políticas ambientais (`Fonte = Selenium_Dynamic`).
-3. **Consolidação em Memória e Deduplicação:** Na camada de serviço (`src/api/main.py`) e nos pipelines analíticos, ambas as fontes são unificadas via `pandas.concat()`, aplicando remoção de duplicatas pela chave `Titulo`, preenchimento de valores ausentes (`fillna`) e atribuição de identificadores únicos (`id`).
+1. **Coletor Estático (`src/data/scraping_noticias.py`):**
+   - **Fonte:** `https://agenciabrasil.ebc.com.br/meio-ambiente`
+   - **Tecnologia:** `Requests` + `BeautifulSoup4` com filtro semântico por palavras-chave ligadas a clima, biodiversidade, resíduos, energia e governança urbana.
+   - **Saídas:** `data/raw/noticias_sustentabilidade.csv` e `data/raw/corpus_texto.txt`.
+2. **Coletor Dinâmico (`src/data/scraping_dinamico.py`):**
+   - **Fonte:** `https://agenciabrasil.ebc.com.br/busca?search_api_fulltext=sustentabilidade%20clima%20meio%20ambiente`
+   - **Tecnologia:** `Selenium WebDriver` (Chrome Headless) com espera explícita (`WebDriverWait`) pela renderização dinâmica do DOM.
+   - **Saída:** `data/raw/noticias_dinamicas.csv`.
 
 ---
 
-## 3. Esquema do Dataset e Dicionário de Variáveis
-
-### 3.1. Dados Tabulares Consolidados (Camada Raw & API)
-- **`id` (`int`):** Identificador sequencial único do registro consolidado.
-- **`Titulo` (`string`):** Manchete principal da notícia coletada.
-- **`Resumo` (`string`):** Texto de apoio ou lide jornalístico (tratado para ausência de nulos).
-- **`Link` (`string`):** URL original da publicação para auditoria e verificação da fonte.
-- **`Fonte` (`string`):** Metadado indicador do coletor utilizado (`BeautifulSoup_Static`, `Selenium_Dynamic` ou `API_Post`).
-
-### 3.2. Corpus Textual Sanitizado (`dataset_llm_prep.json`)
-Para evitar ruídos semânticos e estouro da janela de contexto dos modelos Transformer, o script `preparacao_llm.py` executa limpeza de tags HTML residuais, normalização de espaços e concatenação estruturada (`Título + Resumo`), gerando objetos JSON com:
-- **`id` (`int`):** Chave de rastreamento.
-- **`texto` (`string`):** Texto limpo e pronto para inferência.
-- **`tamanho_caracteres` (`int`):** Métrica de controle para truncamento seguro (limite de 512 tokens no encoder).
+## 2. Volumetria e Tratamento dos Dados
+- **Registros Brutos Coletados:** A extração estática captura em média **12 a 18 notícias** da editoria de Meio Ambiente, e a busca dinâmica captura **10 a 15 registros** adicionais.
+- **Limpeza e Deduplicação (`preparacao_llm.py` e `agente_esg.py`):** Ao consolidar ambas as fontes via `pandas.concat()`, registros duplicados pela chave `Titulo` são removidos (`drop_duplicates`), valores ausentes em `Resumo` são preenchidos e caracteres de controle/HTML são removidos, resultando em um corpus único consolidado de **20 a 28 notícias ESG válidas** serializadas em `data/processed/dataset_llm_prep.json`.
 
 ---
 
-## 4. Transformação em Insights via Inteligência Artificial
-Os dados brutos passam por duas camadas complementares de inteligência:
-1. **Classificação de Polaridade ESG (Modelo Local DistilBERT):** Cada notícia é classificada em **Positivo** (avanços sustentáveis, investimentos verdes, políticas públicas), **Neutro** (informes técnicos/administrativos) ou **Negativo** (desastres climáticos, desmatamento, crises urbanas), acompanhada do score de confiança probabilístico.
-2. **Síntese e Apoio à Decisão via Prompt Engineering:** Os textos classificados e suas estatísticas agregadas são injetados como contexto em templates de prompts estruturados (delimitadores de contexto, definição de papel analítico e restrições de grounding), transformando notícias dispersas em diagnósticos executivos e recomendações de governança.
+## 3. Dicionário de Variáveis
+- **`Titulo` (`string`):** Manchete da matéria jornalística.
+- **`Resumo` (`string`):** Lide ou texto de apoio extraído da página.
+- **`Link` (`string`):** URL completa da publicação original na Agência Brasil.
+- **`Editoria` (`string`):** Origem temática (`Meio Ambiente` ou `Busca Dinâmica ESG`).
+- **`Sentimento` (`string`):** Rótulo atribuído pelo modelo `DistilBERT` (`Positivo`, `Neutro` ou `Negativo`).
+- **`Confianca` (`float`):** Probabilidade associada à classe predita (`0.0` a `1.0`).
 
 ---
 
-## 5. Qualidade, Limitações e Governança dos Dados
-- **Qualidade:** Integridade garantida por schemas `Pydantic` na API e validações de tamanho mínimo e presença de caracteres alfabéticos antes de qualquer inferência.
-- **Limitações Mitigadas:** Coletas web estão sujeitas a alterações de layout HTML; por isso, o projeto adota arquitetura híbrida (estática + dinâmica) e fallback de leitura em cache local (`CSV`/`JSON`), assegurando disponibilidade contínua do dashboard mesmo em modo offline.
+## 4. Como o Dashboard e os Modelos de IA Utilizam os Dados
+Na interface final (`src/pages/5_Dashboard_Final_IA.py`), os dados tratados alimentam três frentes analíticas:
+1. **Monitoramento Quantitativo e Lexical:** O `corpus_texto.txt` alimenta a **Nuvem de Palavras (`WordCloud`)** e o **Top 10 de termos mais frequentes**, enquanto o modelo local `lxyuan/distilbert-base-multilingual-cased-sentiments-student` classifica cada notícia e gera os gráficos de distribuição de polaridade ESG.
+2. **Agente Inteligente de Decisão (`Qwen/Qwen2.5-1.5B-Instruct`):** O módulo `src/ai/agente_esg.py` agrega os percentuais de sentimento e seleciona as manchetes críticas (`[ALERTA]`) e positivas (`[OPORTUNIDADE]`), injetando-as em um prompt estruturado (`<DADOS_COLETADOS>`) para que o LLM local `Qwen2.5-1.5B-Instruct` gere diagnóstico e recomendações práticas de governança.
+3. **Auditoria e Exportação:** O usuário pode inspecionar a tabela filtrada, auditar o prompt exato enviado ao `Qwen` e baixar o parecer técnico em `.txt`.

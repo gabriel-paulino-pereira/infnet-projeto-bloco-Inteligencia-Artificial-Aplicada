@@ -45,3 +45,9 @@ def preparar_dataset_llm():
 
 if __name__ == "__main__":
     preparar_dataset_llm()
+
+def processar_corpus_para_llm(*args, **kwargs):
+    preparar_dataset_llm()
+    caminho_json = os.path.join("data", "processed", "dataset_llm_prep.json")
+    with open(caminho_json, "r", encoding="utf-8") as f:
+        return json.load(f)

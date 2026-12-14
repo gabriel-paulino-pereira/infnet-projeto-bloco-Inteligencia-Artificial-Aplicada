@@ -1,5 +1,7 @@
 # Plataforma de Inteligência ESG & ODS 11 e 12 — Ciclo Completo de Ciência de Dados e IA
 
+(txt com link de apresentação em /docs)
+
 Aplicação ponta a ponta de Ciência de Dados Aplicada e Engenharia de Inteligência Artificial desenvolvida para monitoramento socioambiental e apoio à tomada de decisão em **Governança Corporativa (ESG)**, alinhada aos **ODS 11 (Cidades e Comunidades Sustentáveis)** e **ODS 12 (Consumo e Produção Responsáveis)** da Agenda 2030.
 
 ---

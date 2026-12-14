@@ -27,7 +27,7 @@ Aplicação ponta a ponta de Ciência de Dados Aplicada e Engenharia de Intelig�
 
 1. **Clonar o repositório e acessar a pasta do projeto:**
    
-   git clone [https://github.com/gabriel-paulino-pereira/infnet-projeto-5bloco-ia-tp4.git](https://github.com/gabriel-paulino-pereira/infnet-projeto-5bloco-ia-tp4.git)
+   git clone [https://github.com/gabriel-paulino-pereira/infnet-projeto-bloco-Inteligencia-Artificial-Aplicada.git](https://github.com/gabriel-paulino-pereira/infnet-projeto-bloco-Inteligencia-Artificial-Aplicada.git)
    cd infnet-projeto-5bloco-ia-tp4
 
 2. Criar e ativar o ambiente virtual (venv):

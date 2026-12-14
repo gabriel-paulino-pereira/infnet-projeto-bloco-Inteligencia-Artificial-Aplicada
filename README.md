@@ -28,29 +28,30 @@ Aplicação ponta a ponta de Ciência de Dados Aplicada e Engenharia de Intelig�
 1. **Clonar o repositório e acessar a pasta do projeto:**
    
    git clone [https://github.com/gabriel-paulino-pereira/infnet-projeto-bloco-Inteligencia-Artificial-Aplicada.git](https://github.com/gabriel-paulino-pereira/infnet-projeto-bloco-Inteligencia-Artificial-Aplicada.git)
+
    cd infnet-projeto-5bloco-ia-tp4
 
-2. Criar e ativar o ambiente virtual (venv):
+3. Criar e ativar o ambiente virtual (venv):
 
    python -m venv venv
    .\venv\Scripts\Activate.ps1
 
-3. Instalar as dependências (arquivo em UTF-8):
+4. Instalar as dependências (arquivo em UTF-8):
    
    pip install -r requirements.txt
 
-4. Executar os coletores de dados (opcional, uma base já acompanha o repositório):
+5. Executar os coletores de dados (opcional, uma base já acompanha o repositório):
 
    python src/data/scraping_noticias.py
    python src/data/scraping_dinamico.py
    python src/data/preparacao_llm.py
 
-5. Iniciar o servidor FastAPI (Terminal 1):
+6. Iniciar o servidor FastAPI (Terminal 1):
 
    uvicorn src.api.main:app --reload
 
       Aviso sobre a primeira execução: Na primeira inicialização e primeira chamada ao agente (/agente_decisao), a biblioteca transformers fará o download automático dos pesos dos modelos DistilBERT (~540 MB) e Qwen2.5-1.5B-Instruct (~3,09 GB) para o cache local do HuggingFace. Nas execuções seguintes, o carregamento ocorre diretamente do disco.
 
-6. Iniciar o Dashboard Streamlit (Terminal 2):
+7. Iniciar o Dashboard Streamlit (Terminal 2):
 
    streamlit run src/app.py
